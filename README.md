@@ -2,6 +2,15 @@
 
 An AI-powered Java code review workflow built with n8n, Groq, and email automation. The project analyzes Java source code and generates a structured review with code-quality scores, actionable recommendations, and an overall assessment.
 
+## Portfolio overview
+
+**Application type:** Importable n8n automation workflow with a form, AI-assisted code review and email delivery.
+
+**[Workflow walkthrough and screenshot plan](docs/PORTFOLIO_DEMO.md)** · **[JSON validation checks](https://github.com/Nhlaf/n8n-ai-code-reviewer/actions)**
+
+The README below already contains screenshots of the n8n workflow and email output. The automated check validates the exported workflow structure, not a live Groq/email execution.
+
+
 ## Workflow architecture
 
 ```mermaid
