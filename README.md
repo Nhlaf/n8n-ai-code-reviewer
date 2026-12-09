@@ -21,7 +21,7 @@ flowchart LR
  D --> E[Email delivery]
 ```
 
-The current workflow uses a configured source URL; dynamic URL handling is a planned improvement.
+**Current behavior:** The form collects a GitHub file URL, but the HTTP Request node currently fetches a fixed sample Java file regardless of the submitted URL. Update and validate the URL flow before treating it as a general-purpose code reviewer.
 
 
 ## Project Overview
@@ -32,8 +32,8 @@ The goal is to demonstrate how AI and workflow automation can support software d
 
 ## Features
 
-- **Form-based input:** Collects a GitHub Java file URL.
-- **HTTP requests:** Retrieves source code from a configured URL.
+- **Form-based input:** Collects a GitHub Java file URL; the submitted value is not yet wired to the HTTP Request node.
+- **HTTP requests:** Retrieves Java source code from a fixed, configured example URL.
 - **AI-powered code analysis:** Uses a Groq-hosted language model through an n8n LLM chain.
 - **Five code-quality criteria:** Evaluates readability, efficiency, error handling, maintainability, and Java best practices.
 - **Scoring:** Requests individual scores out of 20 and an overall score out of 100.
@@ -43,7 +43,7 @@ The goal is to demonstrate how AI and workflow automation can support software d
 ## Workflow
 
 1. The user submits the form.
-2. The HTTP Request node retrieves the Java source code.
+2. The HTTP Request node retrieves the configured sample Java source code (not the URL entered on the form).
 3. The LLM chain passes the code and review instructions to the language model.
 4. The model generates a structured code review.
 5. The email node sends the review to the configured recipient.
@@ -82,11 +82,16 @@ The scores and recommendations are AI-generated and should be validated by a dev
 
 ```text
 n8n-ai-code-reviewer/
-├── workflows/
-│   └── ai-code-reviewer.json
-├── screenshots/
+├── ai-code-reviewer.json
+├── docs/
+│   └── PORTFOLIO_DEMO.md
+├── .github/
+│   └── workflows/
+│       └── portfolio-checks.yml
 └── README.md
 ```
+
+Screenshots of the workflow and emailed review are embedded above using GitHub image attachments.
 
 ## Prerequisites
 
@@ -99,7 +104,7 @@ n8n-ai-code-reviewer/
 
 1. Clone or download this repository.
 2. Open your n8n instance.
-3. Import `workflows/ai-code-reviewer.json`.
+3. Import `ai-code-reviewer.json`.
 4. Configure the Groq credentials in n8n.
 5. Configure the SMTP credentials and recipient email.
 6. Verify the HTTP Request URL and ensure it retrieves the intended Java source code.
