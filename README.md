@@ -2,6 +2,19 @@
 
 An AI-powered Java code review workflow built with n8n, Groq, and email automation. The project analyzes Java source code and generates a structured review with code-quality scores, actionable recommendations, and an overall assessment.
 
+## Workflow architecture
+
+```mermaid
+flowchart LR
+ A[Form submission] --> B[HTTP Request]
+ B --> C[Groq LLM chain]
+ C --> D[Structured review]
+ D --> E[Email delivery]
+```
+
+The current workflow uses a configured source URL; dynamic URL handling is a planned improvement.
+
+
 ## Project Overview
 
 The AI Code Reviewer Agent automates part of the software code review process. It retrieves Java source code, passes it to a large language model for analysis, and emails the generated review to the configured recipient.
